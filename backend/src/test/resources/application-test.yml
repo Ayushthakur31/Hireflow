@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:hireflow_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+hireflow:
+  jwt:
+    secret: dGVzdC1vbmx5LWp3dC1zZWNyZXQta2V5LWZvci1oaXJlZmxvdy1hdXRvbWF0ZWQtdGVzdHMtMjU2Yml0
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+  storage:
+    type: local
+    local-dir: ./target/test-resumes
+  mail:
+    enabled: false
+  seed:
+    enabled: false
+  ai:
+    enabled: true
+    provider: gemini
+    gemini:
+      api-key: ""
